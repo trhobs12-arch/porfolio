@@ -1,7 +1,33 @@
 import Link from "next/link";
 
 export function Navbar() {
-  return <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#fafafa]/90 backdrop-blur"><div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-6 lg:px-8"><Link href="/" className="text-lg font-bold tracking-[-.05em] text-slate-950">TAUFIQ<span className="text-blue-600">.</span></Link><nav className="hidden gap-6 text-sm font-medium text-slate-600 md:flex"><Link href="/#services">Services</Link><Link href="/#work">Work</Link><Link href="/#approach">Approach</Link><Link href="/#experience">Experience</Link><Link href="/#contact">Contact</Link></nav><a href="mailto:fiqtau8@gmail.com" className="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700">Let&apos;s Talk</a></div></header>;
+  const links = [
+    ["Services", "/#services"],
+    ["Work", "/#work"],
+    ["Knowledge", "/#knowledge"],
+    ["Approach", "/#approach"],
+    ["Experience", "/#experience"],
+    ["Contact", "/#contact"],
+  ];
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#fafafa]/95 backdrop-blur">
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-6 lg:px-8">
+        <Link href="/" className="text-lg font-bold tracking-[-.05em] text-slate-950">
+          TAUFIQ<span className="text-blue-600">.</span>
+        </Link>
+        <nav aria-label="Main navigation" className="hidden gap-6 text-sm font-medium text-slate-600 lg:flex">
+          {links.map(([label, href]) => <Link key={href} href={href} className="transition hover:text-blue-700">{label}</Link>)}
+        </nav>
+        <a href="mailto:fiqtau8@gmail.com" className="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700">
+          Let&apos;s Talk
+        </a>
+      </div>
+      <nav aria-label="Main navigation" className="mx-auto flex max-w-6xl gap-6 overflow-x-auto px-6 pb-3 text-sm font-medium text-slate-600 lg:hidden lg:px-8">
+        {links.map(([label, href]) => <Link key={href} href={href} className="shrink-0 whitespace-nowrap transition hover:text-blue-700">{label}</Link>)}
+      </nav>
+    </header>
+  );
 }
 
 export function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {

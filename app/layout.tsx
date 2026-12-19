@@ -2,8 +2,16 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Muhammad Taufiq | Product Engineer",
+  title: {
+    default: "Muhammad Taufiq | Product Engineer",
+    template: "%s | Muhammad Taufiq",
+  },
   description: "Product Engineer specialising in digital trust, PKI and enterprise integration.",
+  openGraph: {
+    title: "Muhammad Taufiq | Product Engineer",
+    description: "Product Engineer specialising in digital trust, PKI and enterprise integration.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

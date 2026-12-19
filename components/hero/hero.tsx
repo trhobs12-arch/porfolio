@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { heroSlides } from "./hero-slides";
-import { HeroSystem } from "./hero-system";
 
 export function Hero() {
   const [active, setActive] = useState(0);
@@ -88,11 +88,30 @@ export function Hero() {
         </div>
 
         {/* RIGHT */}
-        <div className="relative">
-          <HeroSystem
-            nodes={slide.nodes}
-            slideNumber={slide.number}
-          />
+        <div className="relative mx-auto w-full max-w-[560px] py-5 sm:py-8">
+          <div className="absolute inset-x-[8%] inset-y-[5%] rounded-[3rem] bg-gradient-to-br from-blue-100 via-white to-cyan-100 blur-2xl" aria-hidden="true" />
+          <div className="absolute inset-x-[12%] inset-y-[8%] rounded-[3rem] border border-blue-200/70" aria-hidden="true" />
+          <div className="absolute inset-x-[17%] inset-y-[12%] rounded-[2.5rem] border border-dashed border-cyan-200/80" aria-hidden="true" />
+
+          <div className="relative mx-auto w-[min(76%,360px)] overflow-hidden rounded-[2rem] border-[6px] border-white bg-slate-100 shadow-[0_32px_90px_rgba(30,64,175,.20)] ring-1 ring-blue-100 sm:w-[min(72%,390px)]">
+            <div className="relative aspect-[4/5]">
+              <Image
+                src="/images/profile/taufiq.jpg"
+                alt="Portrait of Taufiq"
+                fill
+                priority
+                sizes="(max-width: 640px) 76vw, (max-width: 1024px) 390px, 36vw"
+                className="object-cover object-[center_28%]"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/20 via-transparent to-white/10" aria-hidden="true" />
+            </div>
+          </div>
+
+          <div className="absolute bottom-[12%] left-0 rounded-2xl border border-white/80 bg-white/90 px-4 py-3 shadow-lg shadow-blue-900/10 backdrop-blur sm:left-[2%]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-700">Product Engineer</p>
+            <p className="mt-1 text-xs font-medium text-slate-600">Digital Trust · Integration</p>
+          </div>
+          <div className="absolute right-[2%] top-[12%] h-3 w-3 rounded-full bg-cyan-400 shadow-[0_0_24px_rgba(34,211,238,.7)] sm:right-[8%]" aria-hidden="true" />
         </div>
       </div>
 
